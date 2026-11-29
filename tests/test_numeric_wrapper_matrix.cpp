@@ -48,7 +48,14 @@ int main(int argc,char** argv) {
     std::string line; if(!std::getline(file,line)) return 92;
     std::vector<std::string> validFields; unsigned total=0,skipped=0;
     while(std::getline(file,line)) {
-        if(line.empty()) continue; auto v=split(line); if(v.size()!=16) return 93; ++total;
+        if (line.empty()) {
+            continue;
+        }
+        auto v = split(line);
+        if (v.size() != 16) {
+            return 93;
+        }
+        ++total;
         const bool rawBoolInvalid=(i(v[11])!=0&&i(v[11])!=1)||(i(v[12])!=0&&i(v[12])!=1)||
           (i(v[13])!=0&&i(v[13])!=1)||(i(v[14])!=0&&i(v[14])!=1)||(i(v[15])!=0&&i(v[15])!=1);
         if(rawBoolInvalid){std::cout<<"SKIP_INVALID_BOOL,"<<v[0]<<'\n';++skipped;continue;}
