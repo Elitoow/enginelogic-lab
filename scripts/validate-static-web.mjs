@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+const root = new URL('../', import.meta.url);
+const read = async p => fs.readFile(new URL(p, root), 'utf8');
+const html = await read('web-experience/dist/index.html');
+const js = await read('web-experience/dist/pavi-ecu-experience.js');
+const css = await read('web-experience/dist/pavi-ecu-experience.css');
+const favicon = await read('web-experience/dist/favicon.svg');
+const wasm = await fs.readFile(new URL('web-experience/dist/pavi_ecu_experience.wasm', root));
+assert.match(html, /href="\.\/favicon\.svg"/);
+assert.match(html, /href="pavi-ecu-experience\.css"/);
+assert.match(html, /src="pavi-ecu-experience\.js"/);
+assert.match(html, /Simulação experimental de lógica de ECU/);
+assert.doesNotMatch(html, /futura ECU|lógica real do núcleo/i);
+assert.match(js, /fetch\('pavi_ecu_experience\.wasm'\)/);
+assert.match(js, /ERRO AO CARREGAR NÚCLEO WASM/);
+assert.match(favicon, /<svg\s+xmlns=/);
+assert.doesNotMatch(favicon, /(?:href|src)\s*=\s*["']https?:\/\//i);
+assert.doesNotMatch(html + js + css, /https?:\/\//i, 'web app should not load remote URLs');
+assert.ok(wasm.byteLength > 0, 'rebuilt WASM is present');
+console.log('STATIC_WEB=PASS relative_assets=PASS favicon=PASS wasm_bytes='+wasm.byteLength+' external_urls=0');

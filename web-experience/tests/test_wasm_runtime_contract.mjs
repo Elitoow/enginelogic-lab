@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const file=new URL('../dist/pavi_ecu_experience.wasm',import.meta.url);
+const bytes=await fs.readFile(file); const module=new WebAssembly.Module(bytes);
+const imports=WebAssembly.Module.imports(module); assert.deepEqual(imports,[],'freestanding module has no imports');
+const names=WebAssembly.Module.exports(module).map(e=>e.name);
+const historical=['memory','pavi_experience_reset','pavi_experience_step','pavi_get_pulse_ms','pavi_get_duty_pct','pavi_get_advance_deg','pavi_get_dwell_ms','pavi_get_idle_pct','pavi_get_boost_pwm_pct','pavi_get_calculated_load_pct','pavi_get_fuel_pump','pavi_get_fan','pavi_get_injectors_enabled','pavi_get_ignition_enabled','pavi_get_launch_active','pavi_get_warning','pavi_get_cut_reason','pavi_get_loop_counter_low'];
+const added=['pavi_get_fan_latched','pavi_get_fuel_pump_prime','pavi_get_ignition_on_seconds'];
+for(const name of [...historical,...added]) assert.ok(names.includes(name),`missing export ${name}`);
+const {instance}=await WebAssembly.instantiate(bytes,{});const e=instance.exports;
+assert.equal(e.memory.buffer.byteLength,131072,'fixed linear memory is two WASM pages');
+e.pavi_experience_reset();assert.equal(e.pavi_get_loop_counter_low(),0);assert.equal(e.pavi_get_ignition_on_seconds(),0);
+e.pavi_experience_step(.01,3000,100,25,90,30,13.8,1,0,0,1,1,0,0,0);
+assert.equal(e.pavi_get_cut_reason(),0);assert.equal(e.pavi_get_loop_counter_low(),1);assert.ok(e.pavi_get_ignition_on_seconds()>0);
+e.pavi_experience_reset();assert.equal(e.pavi_get_loop_counter_low(),0);assert.equal(e.pavi_get_ignition_on_seconds(),0);
+console.log(`WASM_RUNTIME_CONTRACT=PASS bytes=${bytes.length} historical_exports=${historical.length} new_getters=${added.length} imports=0 memory=${e.memory.buffer.byteLength} reset=PASS`);

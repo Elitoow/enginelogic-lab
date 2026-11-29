@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const bytes = await fs.readFile(new URL('../dist/pavi_ecu_experience.wasm', import.meta.url));
+const {instance} = await WebAssembly.instantiate(bytes, {});
+const e = instance.exports;
+e.pavi_experience_reset();
+e.pavi_experience_step(Number.NaN,3000,100,25,90,30,13.8,1,0,0,1,1,0,0,0);
+assert.equal(e.pavi_get_cut_reason(),8,'NaN dt must be diagnosed before state mutation');
+assert.equal(e.pavi_get_loop_counter_low(),0,'invalid dt must not update persistent state');
+console.log('NAN_DT_WASM=PASS');

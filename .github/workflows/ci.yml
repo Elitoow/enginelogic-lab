@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Configure CMake
+        run: cmake -S core-cpp -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build native tests
+        run: cmake --build build --config Debug --parallel 4
+      - name: Run CTest
+        run: ctest --test-dir build -C Debug --output-on-failure
+  wasm-and-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Install WASM compiler tools
+        run: sudo apt-get update && sudo apt-get install -y clang lld cmake build-essential
+      - name: Configure and build native test runners
+        run: |
+          cmake -S core-cpp -B build -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build --config Debug --parallel 4
+      - name: Run CTest
+        run: ctest --test-dir build -C Debug --output-on-failure
+      - name: Rebuild WASM from the shared C99 core
+        run: bash web-experience/build_wasm.sh
+      - name: Run historical and runtime contracts
+        run: |
+          node web-experience/tests/test_wasm.mjs
+          node web-experience/tests/test_nan_time_wasm.mjs
+          node web-experience/tests/test_wasm_runtime_contract.mjs
+          node web-experience/tests/test_numeric_wasm.mjs > build/wasm.csv
+      - name: Compare C99, C++17, and real WASM
+        run: |
+          ./build/pavi_ecu_numeric_integrity_tests tests/numeric_vectors.csv > build/c99.csv
+          ./build/pavi_ecu_numeric_wrapper_matrix_tests tests/numeric_vectors.csv > build/cpp17.csv
+          node tests/compare_three_way_parity.mjs build/c99.csv build/cpp17.csv build/wasm.csv build/parity.csv
+      - name: Validate static candidate
+        run: |
+          python3 scripts/audit_candidate.py .
+          node --check web-experience/dist/pavi-ecu-experience.js
+          node scripts/validate-static-web.mjs

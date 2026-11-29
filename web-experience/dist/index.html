@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EngineLogic Lab — Experimental Simulation</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="pavi-ecu-experience.css">
+</head>
+<body>
+  <main class="experience-shell">
+    <section class="hero-copy">
+      <span class="eyebrow">PAVI PERFORMANCE LAB</span>
+      <h1>Simulação experimental de lógica de ECU</h1>
+      <p>O núcleo experimental do PAVI Lab é executado em WebAssembly junto a um modelo virtual simplificado.</p>
+      <div class="truth-note">Demonstração técnica: não substitui bancada física, chicote, sensores ou validação automotiva.</div>
+    </section>
+
+    <section class="ecu-stage" aria-label="Demonstração experimental EngineLogic Lab">
+      <header class="ecu-header">
+        <strong>EngineLogic Lab</strong>
+        <span id="coreStatus">CARREGANDO NÚCLEO...</span>
+      </header>
+
+      <div class="dashboard-grid">
+        <article class="rpm-card">
+          <div class="rpm-ring" id="rpmRing">
+            <div class="rpm-value"><strong id="rpmValue">0</strong><span>RPM</span></div>
+          </div>
+          <div class="status-strip" id="statusStrip">SISTEMA DESLIGADO</div>
+        </article>
+
+        <div class="metric-grid">
+          <article class="metric"><span>BOOST</span><strong id="boostValue">0,00 bar</strong></article>
+          <article class="metric"><span>TPS</span><strong id="tpsValue">0 %</strong></article>
+          <article class="metric"><span>AFR</span><strong id="afrValue">14,7</strong></article>
+          <article class="metric"><span>MAP ABS.</span><strong id="mapValue">100 kPa</strong></article>
+          <article class="metric"><span>ÁGUA</span><strong id="coolantValue">25 °C</strong></article>
+          <article class="metric"><span>BATERIA</span><strong id="batteryValue">12,6 V</strong></article>
+          <article class="metric"><span>VELOCIDADE</span><strong id="speedValue">0 km/h</strong></article>
+          <article class="metric"><span>MARCHA</span><strong id="gearValue">N</strong></article>
+        </div>
+      </div>
+
+      <div class="io-strip">
+        <span data-io="pump">BOMBA</span><span data-io="inj">INJ</span><span data-io="ign">IGN</span>
+        <span data-io="fan">FAN</span><span data-io="boost">BOOST</span><span data-io="launch">LAUNCH</span>
+      </div>
+
+      <div class="controls-grid">
+        <button id="ignitionButton" type="button">LIGAR CHAVE</button>
+        <button id="startButton" class="primary" type="button">DAR PARTIDA</button>
+
+        <label class="range-control">Acelerador <output id="tpsOutput">0%</output>
+          <input id="tpsInput" type="range" min="0" max="100" value="0">
+        </label>
+        <label class="range-control">Carga do veículo <output id="loadOutput">25%</output>
+          <input id="loadInput" type="range" min="0" max="100" value="25">
+        </label>
+
+        <label>Marcha
+          <select id="gearInput"><option value="0">N</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+        <label class="check"><input id="clutchInput" type="checkbox"> Embreagem</label>
+        <label class="check"><input id="launchInput" type="checkbox"> Launch</label>
+        <label class="check"><input id="overboostInput" type="checkbox"> Simular overboost</label>
+        <label class="check"><input id="sensorFaultInput" type="checkbox"> Falha de sensor</label>
+      </div>
+
+      <details class="engineering">
+        <summary>Dados de engenharia</summary>
+        <div class="engineering-grid">
+          <span>Pulso <strong id="pulseValue">0,000 ms</strong></span>
+          <span>Duty <strong id="dutyValue">0,0 %</strong></span>
+          <span>Avanço <strong id="advanceValue">0,0°</strong></span>
+          <span>Dwell <strong id="dwellValue">0,00 ms</strong></span>
+          <span>Lenta <strong id="idleValue">0,0 %</strong></span>
+          <span>Boost PWM <strong id="boostPwmValue">0,0 %</strong></span>
+          <span>Corte <strong id="cutValue">CHAVE DESLIGADA</strong></span>
+          <span>Loop <strong id="loopValue">0</strong></span>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="pavi-ecu-experience.js" defer></script>
+</body>
+</html>
