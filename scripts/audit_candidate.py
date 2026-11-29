@@ -5,6 +5,9 @@ import re
 import sys
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
+APPROVED_DOCUMENTATION_URL = re.compile(
+    r"https://(?:github\.com|elitoow\.github\.io)/[^\s\"']+", re.I
+)
 TEXT_EXTENSIONS = {
     "", ".c", ".cc", ".cpp", ".h", ".hpp", ".ps1", ".mjs", ".js",
     ".html", ".css", ".json", ".csv", ".md", ".txt", ".yml", ".yaml",
@@ -44,7 +47,12 @@ for directory, subdirs, filenames in os.walk(ROOT):
             continue
         for category, pattern in RULES.items():
             for line_number, line in enumerate(lines, 1):
-                if pattern.search(line):
+                scan_line = line
+                # Repository and Pages hyperlinks in Markdown are documentation,
+                # not runtime network requests. Keep scanning every other URL.
+                if category == "external_url" and extension == ".md":
+                    scan_line = APPROVED_DOCUMENTATION_URL.sub("", scan_line)
+                if pattern.search(scan_line):
                     findings.append((category, os.path.relpath(path, ROOT), line_number))
 
 if findings:

@@ -12,6 +12,8 @@
 - Testes C/C++, 60 vetores numéricos, testes de contrato/regressão WASM e ferramentas de comparação de paridade.
 - Workflow manual do GitHub Pages. Ele não publica em push nem em pull request.
 
+**Demonstração web:** [EngineLogic Lab no GitHub Pages](https://elitoow.github.io/enginelogic-lab/). O site foi publicado a partir da candidata revisada e exercitado no navegador. O GitHub Actions passou nos jobs nativo Windows e Linux GCC/WASM; veja a [execução do CI](https://github.com/Elitoow/enginelogic-lab/actions/runs/46277452023).
+
 O experimento desktop Windows e sua calibração de exemplo foram omitidos desta primeira candidata: a interface não recebeu validação visual e a proveniência da calibração não foi confirmada. Eles permanecem no acervo privado.
 
 ## Executar a demonstração web
@@ -65,7 +67,7 @@ Veja `docs/ARCHITECTURE.md`, `docs/NUMERIC_INPUT_CONTRACT.md` e `docs/TELEMETRY_
 - O wrapper C++ não representa cinco entradas booleanas malformadas disponíveis como inteiros na interface C.
 - `INVALID_OUTPUT` não foi reproduzido com vetores válidos.
 - A aplicação desktop Windows não está incluída nesta versão e continua sem validação.
-- O CI hospedado pelo GitHub ainda não foi executado. O deploy GitHub Pages é manual e deve ser acionado explicitamente após configurar o repositório.
+- O CI hospedado pelo GitHub e a publicação Pages passaram para a candidata revisada. O deploy é manual; o site publicado está no link acima.
 - O material do projeto incluído está sob a licença MIT. As Actions do GitHub usadas no CI/Pages são externas e seguem os termos originais.
 
 ## Identidade e transparência do desenvolvimento

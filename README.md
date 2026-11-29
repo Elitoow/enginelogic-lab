@@ -12,6 +12,8 @@
 - C/C++ tests, 60 numerical input vectors, WebAssembly contract/regression tests, and parity comparison tools.
 - A manually triggered GitHub Pages workflow. It never deploys on push or pull request.
 
+**Live browser demo:** [EngineLogic Lab on GitHub Pages](https://elitoow.github.io/enginelogic-lab/). The site was deployed from the reviewed candidate and exercised in a browser. GitHub Actions passed the Windows native and Linux GCC/WASM jobs; see the [CI run](https://github.com/Elitoow/enginelogic-lab/actions/runs/46277452023).
+
 The Windows desktop experiment and its sample calibration are intentionally omitted from this first candidate: the desktop UI was not visually validated, and the calibration provenance was not established. They remain in the private archive.
 
 ## Run the browser demo
@@ -65,7 +67,7 @@ See `docs/ARCHITECTURE.md`, `docs/NUMERIC_INPUT_CONTRACT.md`, and `docs/TELEMETR
 - The C++ wrapper cannot express five malformed raw-integer boolean inputs supported by the C interface.
 - `INVALID_OUTPUT` was not reproduced with valid test vectors.
 - The Windows desktop app is not included in this release and remains unvalidated.
-- GitHub-hosted CI has not run yet. GitHub Pages deployment is manual and must be explicitly triggered after repository setup.
+- GitHub-hosted CI and Pages deployment have passed for the reviewed candidate. Pages deployment is manual; the currently deployed site is available at the link above.
 - The included project material is licensed under MIT. GitHub Actions used by CI/Pages are external and remain under their upstream terms.
 
 ## Identity and development transparency

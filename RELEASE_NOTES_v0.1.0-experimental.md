@@ -9,7 +9,7 @@
 
 ## Validation
 
-Release validation results will be recorded from the exact publication candidate and the GitHub Actions run. Software test results do not represent physical engine, ECU, vehicle, dynamometer, safety, or performance validation.
+Local MSVC build completed and CTest passed 5/5 tests. GitHub Actions run [46277452023](https://github.com/Elitoow/enginelogic-lab/actions/runs/46277452023) passed both Windows native and Linux GCC/WASM jobs, including WASM rebuild, 60-vector numeric checks, parity, and static candidate audit. GitHub Pages deployment run [46277597457](https://github.com/Elitoow/enginelogic-lab/actions/runs/46277597457) succeeded. The live web UI was exercised for ignition, start, accelerator/load, gear/clutch, sensor fault, shutdown and restart; no browser console errors or warnings were observed. Software test results do not represent physical engine, ECU, vehicle, dynamometer, safety, or performance validation.
 
 ## Explicit exclusions and limits
 

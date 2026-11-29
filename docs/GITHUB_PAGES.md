@@ -2,12 +2,8 @@
 
 The static site lives in `web-experience/dist/`. It uses relative references and includes the compiled WebAssembly artifact. The manual workflow `.github/workflows/pages.yml` packages only this directory and deploys it when someone explicitly starts the workflow. It has no `push` or `pull_request` trigger.
 
-After the repository exists and the owner has authorized website publication:
+The public site is available at <https://elitoow.github.io/enginelogic-lab/>. The repository Pages source is set to **GitHub Actions**. Workflow run [46277597457](https://github.com/Elitoow/enginelogic-lab/actions/runs/46277597457) completed successfully on November 29, 2026.
 
-1. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
-2. Review `.github/workflows/pages.yml` and the exact commit-pinned actions.
-3. Add a `github-pages` environment protection rule if desired.
-4. From **Actions**, select **Deploy GitHub Pages (manual)** and choose **Run workflow**. This is the only configured deployment path.
-5. Check the resulting URL, relative favicon/CSS/JS/WASM requests, browser console, and displayed WASM SHA-256 against `docs/RELEASE_AUDIT.md`.
+For a later deployment, review `.github/workflows/pages.yml`, then from **Actions** select **Deploy GitHub Pages (manual)** and choose **Run workflow**. This is the only configured deployment path. After a deployment, check the resulting URL, relative favicon/CSS/JS/WASM requests and browser console.
 
-A public Pages site is visible to everyone. The first manual workflow run is not part of this preparation and must occur only after owner authorization. GitHub documents manual/Actions publishing and the Pages source setting in its Pages publishing-source guide.
+A public Pages site is visible to everyone. The current site passed checks for relative assets, favicon, WASM load, engine controls and restart, simulated sensor fault, and browser console errors/warnings. GitHub-hosted workflow warning: the pinned Pages actions target Node.js 20 and were forced by the runner onto Node.js 24; deployment still succeeded. GitHub documents Pages publishing in its Pages publishing-source guide.
