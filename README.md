@@ -1,6 +1,6 @@
 # EngineLogic Lab
 
-**Experimental engine-control logic and virtual ECU simulation.** EngineLogic Lab is a recovered PAVI Lab software prototype. This release candidate focuses on a shared C99 control core, a C++17 wrapper, a static browser demonstration, and automated numerical tests.
+**Engine-control logic and virtual ECU simulation.** EngineLogic Lab is a recovered experimental prototype. This release candidate contains a shared C99 control core, a C++17 wrapper, a static browser demonstration, and automated numerical tests.
 
 > Software experiment only. It is not ECU hardware, production firmware, an automotive control device, or a validated engine model. It has not been validated on a vehicle, real ECU, or dynamometer.
 
@@ -72,7 +72,7 @@ See `docs/ARCHITECTURE.md`, `docs/NUMERIC_INPUT_CONTRACT.md`, and `docs/TELEMETR
 
 ## Identity and development transparency
 
-Historical name: PAVI ECU Lab PC1 / HF6. Public name: EngineLogic Lab. Developer identity: PAVI Lab.
+Historical name: PAVI ECU Lab PC1 / HF6. Public name: EngineLogic Lab. Current identity: Elito Pavi / Beyond Systems.
 
 EngineLogic Lab was developed under the direction of its creator, with extensive AI-assisted programming using OpenAI Codex. This statement reflects the owner’s account. The recovered core, wrapper, tests, browser assets, and WASM match the E.01 candidate byte for byte and originate from the recovered D.02 candidate. Their historical snapshots have no surviving Git authorship, per-file copyright headers, or license metadata; the precise human/AI contribution and any third-party inputs cannot be independently mapped line by line. Release documentation, packaging and validation scripts, workflows, and the new favicon were also prepared with AI assistance. The calibration and desktop files whose redistribution was not cleared remain excluded.
 
