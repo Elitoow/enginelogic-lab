@@ -1,5 +1,7 @@
 # EngineLogic Lab
 
+![EngineLogic Lab WebAssembly ECU Telemetry](docs/enginelogic-preview.png)
+
 **Engine-control logic and virtual ECU simulation.** EngineLogic Lab is a recovered experimental prototype. This release candidate contains a shared C99 control core, a C++17 wrapper, a static browser demonstration, and automated numerical tests.
 
 > Software experiment only. It is not ECU hardware, production firmware, an automotive control device, or a validated engine model. It has not been validated on a vehicle, real ECU, or dynamometer.

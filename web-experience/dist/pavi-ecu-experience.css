@@ -69,3 +69,25 @@ label select { width: 100%; display: block; margin-top: 7px; }
   .engineering-grid { grid-template-columns: 1fr; }
   .ecu-header { align-items: flex-start; flex-direction: column; }
 }
+
+/* Clean workbench override */
+body {
+  background: #0c0f14 !important;
+  background-image: none !important;
+}
+
+.truth-note {
+  border: 1px solid #353c4b !important;
+  border-left: 1px solid #353c4b !important;
+  background: #131820 !important;
+  border-radius: 6px;
+  padding: 10px 14px !important;
+}
+
+.ecu-stage,
+.metric,
+.rpm-card {
+  background: #131820 !important;
+  border-color: #252c38 !important;
+  box-shadow: none !important;
+}
