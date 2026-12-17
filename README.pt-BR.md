@@ -76,6 +76,14 @@ Nome histórico: PAVI ECU Lab PC1 / HF6. Nome público: EngineLogic Lab. Identid
 
 Segundo relato do criador, o EngineLogic Lab foi desenvolvido sob sua direção, com programação assistida por IA em larga escala usando OpenAI Codex. Os snapshots recuperados do núcleo, wrapper, testes, arquivos web e WASM são idênticos byte a byte à candidata E.01 e vieram da candidata recuperada D.02. Os snapshots não preservam autoria Git, avisos de copyright por arquivo ou metadados de licença; não é possível mapear independentemente, linha a linha, a contribuição humana/IA nem todos os materiais de entrada. Documentação de release, scripts de preparação e validação, workflows e favicon também foram preparados com assistência de IA. Os arquivos desktop e a calibração cuja redistribuição não foi liberada foram excluídos.
 
+## Histórico do projeto
+
+- **Publicação:** repositório criado em 2026-11-29.
+- **Linha de origem:** Derivado de snapshots privados anteriores (PAVI ECU Lab PC1 e HF1-HF6, pacotes ZIP com checksums, sem histórico Git). As datas originais desses snapshots não foram verificadas.
+- **Último push verificado:** 2026-12-16. Estado: experimental.
+- **Desenvolvimento e uso de IA:** A maior parte do código foi gerada com assistentes de IA (incluindo Codex, ChatGPT e Claude) sob a direção do autor; algumas partes foram escritas pelo autor. Não se reivindica autoria linha a linha. Contribuição do autor: requisitos, direção técnica, conhecimento do domínio, testes, avaliação de qualidade, integração e decisões.
+- **Limites:** Experimental; limitações e resultados negativos estão documentados.
+
 ## Licença
 
 Este projeto está licenciado sob a licença MIT. Consulte `LICENSE`. As Actions do GitHub referenciadas pelos workflows permanecem sujeitas aos termos de seus respectivos repositórios.
